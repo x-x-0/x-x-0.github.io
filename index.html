@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mingxuan Wang — Networking &amp; Distributed Systems</title>
+  <meta name="description" content="Personal portfolio of Mingxuan Wang: network programming, distributed data processing and applied machine learning projects.">
+  <meta name="author" content="Mingxuan Wang">
+  <meta name="theme-color" content="#0b1220">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mingxuan Wang — Networking &amp; Distributed Systems">
+  <meta property="og:description" content="Network programming, distributed data processing and applied machine learning projects.">
+  <meta property="og:url" content="https://x-x-0.github.io/">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' font-family='system-ui,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle' dominant-baseline='middle'%3EMW%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Mingxuan Wang — home">
+        <span class="brand-mark" aria-hidden="true">MW</span>
+        <span class="brand-text">Mingxuan Wang</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme" aria-pressed="true">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Networking · Distributed Computing · Applied ML</p>
+        <h1 id="hero-title">I build systems that move data<br><span class="accent">and explain why they behave that way.</span></h1>
+        <p class="lede">
+          Undergraduate in Artificial Intelligence and Advanced Technology. I work on socket-level
+          network programming, distributed data processing with Hadoop and Spark, and machine
+          learning pipelines that are measured rather than assumed.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View projects</a>
+          <a class="btn btn-ghost" href="https://github.com/x-x-0" rel="me noopener">GitHub profile</a>
+        </div>
+        <dl class="stats">
+          <div><dt>Transport protocols</dt><dd>TCP · UDP</dd></div>
+          <div><dt>Data engines</dt><dd>Hadoop · Spark</dd></div>
+          <div><dt>Packet analysis</dt><dd>Wireshark</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 class="section-title" id="about-title"><span class="num">01</span> About</h2>
+        <div class="two-col">
+          <div class="prose">
+            <p>
+              My work sits at the boundary between networking and data systems. I am interested in
+              what actually happens on the wire — how TCP recovers, how UDP does not, how a shuffle
+              spills to disk — and in turning those mechanisms into measurements rather than
+              assertions.
+            </p>
+            <p>
+              Most of my projects start from a concrete engineering question: does the framing layer
+              survive partial reads, does the benchmark compare like with like, does the evaluation
+              metric match the decision the model is meant to support. I document the answer with
+              logs, captures and reproducible commands.
+            </p>
+          </div>
+          <ul class="facts">
+            <li><span>Focus</span><strong>Networked systems, distributed data</strong></li>
+            <li><span>Languages</span><strong>Python, Java, SQL</strong></li>
+            <li><span>Platforms</span><strong>Linux (WSL2), Windows</strong></li>
+            <li><span>Analysis</span><strong>Wireshark, Spark UI, Hadoop counters</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section section-alt" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <h2 class="section-title" id="projects-title"><span class="num">02</span> Projects</h2>
+        <p class="section-intro">Each card states the problem, the method, and the evidence produced.</p>
+
+        <div class="cards">
+          <article class="card">
+            <h3>Video streaming over TCP and UDP</h3>
+            <p class="problem"><span>Problem</span> Deliver a 2K/60 fps H.264 video track over both transports and compare them fairly.</p>
+            <p class="method"><span>Method</span> Custom application framing (36 B TCP header, 30 B UDP header, 1400 B fragments), PTS-driven pacing, per-frame reassembly and loss accounting.</p>
+            <p class="result"><span>Evidence</span> Three-way SHA-256 of the video track, decode and duration checks, 12 comparative metrics, Wireshark captures.</p>
+            <ul class="tags" aria-label="Technologies"><li>Python</li><li>Sockets</li><li>PyAV</li><li>Wireshark</li></ul>
+          </article>
+
+          <article class="card">
+            <h3>Hadoop vs Spark word count benchmark</h3>
+            <p class="problem"><span>Problem</span> Compare two execution models on identical input without penalising either unfairly.</p>
+            <p class="method"><span>Method</span> Java MapReduce on pseudo-distributed HDFS/YARN against PySpark RDD, three corpus sizes, three repetitions, fixed timing boundaries.</p>
+            <p class="result"><span>Evidence</span> Median and range of end-to-end time, shuffle bytes, stage timings, three-layer output consistency check.</p>
+            <ul class="tags" aria-label="Technologies"><li>Hadoop</li><li>Spark</li><li>Java</li><li>PySpark</li></ul>
+          </article>
+
+          <article class="card">
+            <h3>Customer churn prediction with Spark MLlib</h3>
+            <p class="problem"><span>Problem</span> Predict term-deposit subscription on a 7.9:1 imbalanced dataset.</p>
+            <p class="method"><span>Method</span> Leakage-aware preprocessing (post-outcome <code>duration</code> excluded), sentinel handling, Pipeline-wrapped encoding and scaling, cross-validated logistic regression and random forest.</p>
+            <p class="result"><span>Evidence</span> Precision–recall AUC as the primary metric, validation-only threshold selection, confusion matrices, error-sample analysis.</p>
+            <ul class="tags" aria-label="Technologies"><li>PySpark</li><li>MLlib</li><li>Pipeline</li></ul>
+          </article>
+
+          <article class="card">
+            <h3>Network analysis of a GitHub Pages site</h3>
+            <p class="problem"><span>Problem</span> Explain where latency and protocol behaviour come from on a real HTTPS page load.</p>
+            <p class="method"><span>Method</span> DNS, ICMP, TCP and TLS timings measured separately; three captures (cold, warm, cold repeat) with cache state controlled.</p>
+            <p class="result"><span>Evidence</span> DNS records, ping statistics, traceroute hops, and TLS handshake fields analysed without decrypting payloads.</p>
+            <ul class="tags" aria-label="Technologies"><li>DNS</li><li>TLS</li><li>tracert</li><li>Wireshark</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <h2 class="section-title" id="skills-title"><span class="num">03</span> Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>Languages</h3>
+            <ul>
+              <li>Python</li>
+              <li>Java</li>
+              <li>SQL</li>
+              <li>JavaScript</li>
+              <li>Bash</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Systems</h3>
+            <ul>
+              <li>Linux / WSL2</li>
+              <li>TCP &amp; UDP sockets</li>
+              <li>HDFS &amp; YARN</li>
+              <li>Apache Spark</li>
+              <li>Git</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Analysis</h3>
+            <ul>
+              <li>Wireshark / tshark</li>
+              <li>pandas &amp; scikit-learn</li>
+              <li>Spark MLlib</li>
+              <li>Matplotlib</li>
+              <li>LaTeX</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section section-alt" id="education" aria-labelledby="education-title">
+      <div class="wrap">
+        <h2 class="section-title" id="education-title"><span class="num">04</span> Education</h2>
+        <ol class="timeline">
+          <li>
+            <div class="when">Present</div>
+            <div class="what">
+              <h3>Undergraduate studies — Artificial Intelligence and Advanced Technology</h3>
+              <p>Xi'an Jiaotong-Liverpool University, Academy of AI and Advanced Technology. Coursework emphasis on networking, distributed computing and applied machine learning.</p>
+            </div>
+          </li>
+          <li>
+            <div class="when">Focus areas</div>
+            <div class="what">
+              <h3>Networked systems &amp; data engineering</h3>
+              <p>Transport-layer behaviour, protocol analysis, distributed execution models, and evaluation methodology for imbalanced classification.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-wrap">
+        <h2 class="section-title" id="contact-title"><span class="num">05</span> Contact</h2>
+        <p class="section-intro">
+          The most reliable way to reach me is through GitHub. Project sources, captures and
+          measurement scripts are published there.
+        </p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="https://github.com/x-x-0" rel="me noopener">github.com/x-x-0</a>
+          <span class="contact-note">Based in Suzhou, China</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; <span id="year">2026</span> Mingxuan Wang.</p>
+      <p class="footer-meta">Static site, no tracking, no third-party scripts.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
